@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>PokeBase – Çok Yakında</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PokeBase – Sizin için hazırlıyoruz. Sealed Pokémon TCG ürünleri çok yakında." />
+
+  <!-- FAVICON -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root{
+      --mx: 50%;
+      --my: 35%;
+      --tiltX: 0deg;
+      --tiltY: 0deg;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    .bg {
+      position: absolute;
+      inset: -12%;
+      z-index: 0;
+      will-change: transform, filter, background;
+      transform: translate3d(0,0,0) rotateX(var(--tiltX)) rotateY(var(--tiltY)) scale(1.06);
+      transform-origin: center;
+      transition: transform 120ms linear;
+      background:
+        radial-gradient(circle at var(--mx) var(--my),
+          rgba(255, 214, 10, 0.12),
+          transparent 55%),
+        radial-gradient(circle at calc(100% - var(--mx)) calc(100% - var(--my)),
+          rgba(56, 189, 248, 0.14),
+          transparent 60%),
+        linear-gradient(120deg,
+          rgba(30, 41, 59, 1),
+          rgba(2, 6, 23, 1),
+          rgba(15, 23, 42, 1));
+      filter: saturate(1.05) contrast(1.02);
+      animation: hueShift 18s ease-in-out infinite alternate;
+    }
+
+    .bg::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at center,
+          rgba(255,255,255,0.06),
+          rgba(0,0,0,0.45) 65%,
+          rgba(0,0,0,0.65) 100%);
+      pointer-events:none;
+      mix-blend-mode: soft-light;
+    }
+
+    @keyframes hueShift {
+      0%   { filter: hue-rotate(0deg) saturate(1.05) contrast(1.02); }
+      50%  { filter: hue-rotate(18deg) saturate(1.10) contrast(1.03); }
+      100% { filter: hue-rotate(36deg) saturate(1.06) contrast(1.02); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 32px;
+    }
+
+    .logo-img {
+      width: 240px;
+      max-width: 60vw;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 6px 20px rgba(255,255,255,0.15));
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      opacity: 0.88;
+      margin-bottom: 8px;
+    }
+
+    .coming {
+      font-size: 0.95rem;
+      opacity: 0.65;
+    }
+
+    .ig-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      display: flex;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .ig-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.10);
+    }
+
+    .ig-icon {
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+
+  <div class="container">
+    <img src="logo.png" alt="PokeBase Logo" class="logo-img">
+    <div class="subtitle">Sizin için hazırlıyoruz…</div>
+    <div class="coming">Çok yakında ⚡</div>
+  </div>
+
+  <div class="ig-wrap">
+    <a class="ig-btn" href="https://www.instagram.com/pokebase.co" target="_blank">
+      <svg class="ig-icon" viewBox="0 0 24 24" fill="none">
+        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+      </svg>
+      Instagram’da takip et
+    </a>
+  </div>
+</body>
+</html>
